@@ -158,4 +158,22 @@ theorem exterior_of_moments :
     _ ≤ 2^(2*m^3 + 216*(m+1)^2) :=
       Nat.pow_le_pow_right (by decide) (Nat.add_le_add_left hm _)
 
+/-- Both dyadic rank populations follow from the moment-zero estimate. -/
+theorem main :
+    MomentRoot → MomentWide → MomentRemainder →
+      CentralPopulation ∧ ExteriorPopulation := by
+  intro hroot hwide hrest
+  exact ⟨central_of_moments hroot hwide hrest,
+    exterior_of_moments hroot hwide hrest⟩
+
+/-- The large-deficit branch is reduced to the moment inputs and the already
+separate sharp Higman lower bound. -/
+theorem large_deficit_of_moments
+    (lower : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R1.H3) :
+    MomentRoot → MomentWide → MomentRemainder →
+      OMA.R_Erdos1160_erdos_1160_variants_sum_R3.H1 := by
+  intro hroot hwide hrest
+  obtain ⟨hc, he⟩ := main hroot hwide hrest
+  exact OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R1.main hc he lower
+
 end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R1_H1_R1_H1_R1
