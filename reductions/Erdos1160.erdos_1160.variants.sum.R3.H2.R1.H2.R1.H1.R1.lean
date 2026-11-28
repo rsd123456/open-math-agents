@@ -187,7 +187,7 @@ theorem main : H1 → H2 → H3 →
   classical
   intro h1 h2 h3 t
   obtain ⟨C, hC⟩ := total_moment h1 h2 h3 t
-  have tupleAutEquiv {G H : Type*} [Group G] [Group H]
+  have tupleAutEquiv {G H : Type} [Group G] [Group H]
       (e : G ≃* H) (t : ℕ) :
       (Fin t → MulAut G) ≃ (Fin t → MulAut H) :=
     { toFun := fun f i => (e.symm).trans ((f i).trans e)
@@ -226,10 +226,12 @@ theorem main : H1 → H2 → H3 →
         invFun := fun z => ⟨z.1, (tupleAutEquiv (chosenIso z.1) t).symm z.2⟩
         left_inv := by
           rintro ⟨x, f⟩
-          simp
+          apply Sigma.ext rfl
+          exact (tupleAutEquiv (chosenIso x) t).left_inv f
         right_inv := by
           rintro ⟨x, f⟩
-          simp }
+          apply Sigma.ext rfl
+          exact (tupleAutEquiv (chosenIso x) t).right_inv f }
   refine ⟨C, fun b => ?_⟩
   have hcard := Nat.card_congr (sigmaAutEquiv t b)
   calc
