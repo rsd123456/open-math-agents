@@ -220,20 +220,8 @@ theorem main : H1 → H2 → H3 →
         (Fin t → MulAut (Quotient.out x.1 : FiniteGrp.{0}))) ≃
       (Σ x : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
           {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}),
-        (Fin t → MulAut (x.property.choose : FiniteGrp.{0}))) := by
-    exact
-      { toFun := fun z => ⟨z.1, tupleAutEquiv (chosenIso z.1) t z.2⟩
-        invFun := fun z => ⟨z.1, (tupleAutEquiv (chosenIso z.1) t).symm z.2⟩
-        left_inv := by
-          rintro ⟨x, f⟩
-          change Sigma.mk x ((tupleAutEquiv (chosenIso x) t).symm
-            ((tupleAutEquiv (chosenIso x) t) f)) = Sigma.mk x f
-          simp
-        right_inv := by
-          rintro ⟨x, f⟩
-          change Sigma.mk x ((tupleAutEquiv (chosenIso x) t)
-            ((tupleAutEquiv (chosenIso x) t).symm f)) = Sigma.mk x f
-          simp }
+        (Fin t → MulAut (x.property.choose : FiniteGrp.{0}))) :=
+    Equiv.sigmaCongrRight (fun x => tupleAutEquiv (chosenIso x) t)
   refine ⟨C, fun b => ?_⟩
   have hcard := Nat.card_congr (sigmaAutEquiv t b)
   calc
