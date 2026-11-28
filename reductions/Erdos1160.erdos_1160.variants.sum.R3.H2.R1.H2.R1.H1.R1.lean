@@ -187,16 +187,19 @@ theorem main : H1 → H2 → H3 →
   classical
   intro h1 h2 h3 t
   obtain ⟨C, hC⟩ := total_moment h1 h2 h3 t
-  let mulAutEquiv {G H : Type*} [Group G] [Group H] (e : G ≃* H) :
-      MulAut G ≃ MulAut H where
-    toFun f := MulEquiv.trans e.symm (MulEquiv.trans f e)
-    invFun f := MulEquiv.trans e (MulEquiv.trans f e.symm)
-    left_inv f := by
-      ext x
-      simp [MulEquiv.trans_apply]
-    right_inv f := by
-      ext x
-      simp [MulEquiv.trans_apply]
+  let mulAutEquiv : ∀ {G H : Type*} [Group G] [Group H],
+      G ≃* H → MulAut G ≃ MulAut H :=
+    fun {G H} _ _ e =>
+      { toFun := fun f => MulEquiv.trans (MulEquiv.symm e) (MulEquiv.trans f e)
+        invFun := fun f => MulEquiv.trans e (MulEquiv.trans f (MulEquiv.symm e))
+        left_inv := by
+          intro f
+          ext x
+          simp [MulEquiv.trans_apply]
+        right_inv := by
+          intro f
+          ext x
+          simp [MulEquiv.trans_apply] }
   let tupleAutEquiv {G H : Type*} [Group G] [Group H]
       (e : G ≃* H) (t : ℕ) :
       (Fin t → MulAut G) ≃ (Fin t → MulAut H) where
