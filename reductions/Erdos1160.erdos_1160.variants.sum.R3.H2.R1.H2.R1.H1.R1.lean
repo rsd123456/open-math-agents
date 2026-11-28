@@ -187,7 +187,7 @@ theorem main : H1 → H2 → H3 →
   classical
   intro h1 h2 h3 t
   obtain ⟨C, hC⟩ := total_moment h1 h2 h3 t
-  let mulAutEquiv : ∀ {G H : Type*} [Group G] [Group H],
+  have mulAutEquiv : ∀ {G H : Type*} [Group G] [Group H],
       G ≃* H → MulAut G ≃ MulAut H :=
     fun {G H} _ _ e =>
       { toFun := fun f => MulEquiv.trans (MulEquiv.symm e) (MulEquiv.trans f e)
@@ -200,7 +200,7 @@ theorem main : H1 → H2 → H3 →
           intro f
           ext x
           simp [MulEquiv.trans_apply] }
-  let tupleAutEquiv {G H : Type*} [Group G] [Group H]
+  have tupleAutEquiv {G H : Type*} [Group G] [Group H]
       (e : G ≃* H) (t : ℕ) :
       (Fin t → MulAut G) ≃ (Fin t → MulAut H) where
     toFun f i := mulAutEquiv e (f i)
@@ -211,7 +211,7 @@ theorem main : H1 → H2 → H3 →
     right_inv f := by
       funext i
       exact (mulAutEquiv e).right_inv (f i)
-  let chosenIso {b : ℕ}
+  have chosenIso {b : ℕ}
       (x : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
         {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}) :
       (Quotient.out x.1 : FiniteGrp.{0}) ≃* (x.property.choose : FiniteGrp.{0}) := by
@@ -221,7 +221,7 @@ theorem main : H1 → H2 → H3 →
       exact Quotient.mk_out (s := isIsomorphicSetoid FiniteGrp.{0}) G
     exact Iso.groupIsoToMulEquiv
       ((inducedFunctor FiniteGrp.toGrp).mapIso (Classical.choice hi))
-  let sigmaAutEquiv (t b : ℕ) :
+  have sigmaAutEquiv (t b : ℕ) :
       (Σ x : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
           {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}),
         (Fin t → MulAut (Quotient.out x.1 : FiniteGrp.{0}))) ≃
