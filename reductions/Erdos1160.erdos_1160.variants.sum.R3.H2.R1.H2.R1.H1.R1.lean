@@ -187,30 +187,19 @@ theorem main : H1 → H2 → H3 →
   classical
   intro h1 h2 h3 t
   obtain ⟨C, hC⟩ := total_moment h1 h2 h3 t
-  have mulAutEquiv : ∀ {G H : Type*} [Group G] [Group H],
-      G ≃* H → MulAut G ≃ MulAut H :=
-    fun {G H} _ _ e =>
-      { toFun := fun f => MulEquiv.trans (MulEquiv.symm e) (MulEquiv.trans f e)
-        invFun := fun f => MulEquiv.trans e (MulEquiv.trans f (MulEquiv.symm e))
-        left_inv := by
-          intro f
-          ext x
-          simp [MulEquiv.trans_apply]
-        right_inv := by
-          intro f
-          ext x
-          simp [MulEquiv.trans_apply] }
   have tupleAutEquiv {G H : Type*} [Group G] [Group H]
       (e : G ≃* H) (t : ℕ) :
       (Fin t → MulAut G) ≃ (Fin t → MulAut H) where
-    toFun f i := mulAutEquiv e (f i)
-    invFun f i := (mulAutEquiv e).symm (f i)
+    toFun f i := MulEquiv.trans (MulEquiv.symm e) (MulEquiv.trans (f i) e)
+    invFun f i := MulEquiv.trans e (MulEquiv.trans (f i) (MulEquiv.symm e))
     left_inv f := by
       funext i
-      exact (mulAutEquiv e).left_inv (f i)
+      ext x
+      simp [MulEquiv.trans_apply]
     right_inv f := by
       funext i
-      exact (mulAutEquiv e).right_inv (f i)
+      ext x
+      simp [MulEquiv.trans_apply]
   have chosenIso {b : ℕ}
       (x : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
         {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}) :
