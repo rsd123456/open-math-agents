@@ -2,11 +2,6 @@ import OMAReductions.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R1
 import Mathlib.GroupTheory.Frattini
 import Mathlib.Algebra.Group.End
 
-open CategoryTheory Filter Erdos1160
-open scoped commutatorElement
-
-namespace OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R1_H1_R1
-
 /-!
 # Coefficient-eight automorphism moment from the stronger coefficient-nine estimate
 
@@ -15,6 +10,11 @@ so this reduction has a single project import (as required by the OMA checker).
 The total-moment aggregation is copied as a helper theorem. The final step
 transports automorphism tuples from Quotient.out to the selected representative.
 -/
+
+open CategoryTheory Filter Erdos1160
+open scoped commutatorElement
+
+namespace OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R1_H1_R1
 
 def H1 : Prop := ∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,
   let X := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
@@ -189,14 +189,14 @@ theorem main : H1 → H2 → H3 →
   obtain ⟨C, hC⟩ := total_moment h1 h2 h3 t
   let mulAutEquiv {G H : Type*} [Group G] [Group H] (e : G ≃* H) :
       MulAut G ≃ MulAut H where
-    toFun f := e.symm.trans (f.trans e)
-    invFun f := e.trans (f.trans e.symm)
+    toFun f := MulEquiv.trans e.symm (MulEquiv.trans f e)
+    invFun f := MulEquiv.trans e (MulEquiv.trans f e.symm)
     left_inv f := by
       ext x
-      simp
+      simp [MulEquiv.trans_apply]
     right_inv f := by
       ext x
-      simp
+      simp [MulEquiv.trans_apply]
   let tupleAutEquiv {G H : Type*} [Group G] [Group H]
       (e : G ≃* H) (t : ℕ) :
       (Fin t → MulAut G) ≃ (Fin t → MulAut H) where
