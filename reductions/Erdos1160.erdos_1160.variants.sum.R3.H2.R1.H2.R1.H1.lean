@@ -58,7 +58,7 @@ noncomputable def chosenIso {b : ℕ}
       {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}) :
     (Quotient.out x.1 : FiniteGrp.{0}) ≃* (x.property.choose : FiniteGrp.{0}) := by
   classical
-  obtain ⟨G, hG, hx⟩ := x.property
+  obtain ⟨G, _hG, hx⟩ := x.property
   have hi : Nonempty (Quotient.out x.1 ≅ G) := by
     rw [← hx]
     exact Quotient.mk_out (s := isIsomorphicSetoid FiniteGrp.{0}) G
