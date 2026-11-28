@@ -226,11 +226,11 @@ theorem main : H1 → H2 → H3 →
         invFun := fun z => ⟨z.1, (tupleAutEquiv (chosenIso z.1) t).symm z.2⟩
         left_inv := by
           rintro ⟨x, f⟩
-          apply Sigma.ext rfl
+          ext x
           exact (tupleAutEquiv (chosenIso x) t).left_inv f
         right_inv := by
           rintro ⟨x, f⟩
-          apply Sigma.ext rfl
+          ext x
           exact (tupleAutEquiv (chosenIso x) t).right_inv f }
   refine ⟨C, fun b => ?_⟩
   have hcard := Nat.card_congr (sigmaAutEquiv t b)
