@@ -215,7 +215,9 @@ theorem main : H1 → H2 → H3 →
       (x : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
         {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}) :
       (Quotient.out x.1 : FiniteGrp.{0}) ≃* (x.property.choose : FiniteGrp.{0}) := by
-    obtain ⟨G, _hG, hx⟩ := x.property
+    let G : FiniteGrp.{0} := x.property.choose
+    have hx : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) G = x.1 :=
+      x.property.choose_spec.2
     have hi : Nonempty (Quotient.out x.1 ≅ G) := by
       rw [← hx]
       exact Quotient.mk_out (s := isIsomorphicSetoid FiniteGrp.{0}) G
