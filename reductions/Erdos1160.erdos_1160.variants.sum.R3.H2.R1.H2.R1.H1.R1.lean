@@ -189,17 +189,19 @@ theorem main : H1 → H2 → H3 →
   obtain ⟨C, hC⟩ := total_moment h1 h2 h3 t
   have tupleAutEquiv {G H : Type*} [Group G] [Group H]
       (e : G ≃* H) (t : ℕ) :
-      (Fin t → MulAut G) ≃ (Fin t → MulAut H) where
-    toFun f i := MulEquiv.trans (MulEquiv.symm e) (MulEquiv.trans (f i) e)
-    invFun f i := MulEquiv.trans e (MulEquiv.trans (f i) (MulEquiv.symm e))
-    left_inv f := by
-      funext i
-      ext x
-      simp [MulEquiv.trans_apply]
-    right_inv f := by
-      funext i
-      ext x
-      simp [MulEquiv.trans_apply]
+      (Fin t → MulAut G) ≃ (Fin t → MulAut H) :=
+    { toFun := fun f i => (e.symm).trans ((f i).trans e)
+      invFun := fun f i => e.trans ((f i).trans e.symm)
+      left_inv := by
+        intro f
+        funext i
+        ext x
+        simp
+      right_inv := by
+        intro f
+        funext i
+        ext x
+        simp }
   have chosenIso {b : ℕ}
       (x : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
         {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}) :
