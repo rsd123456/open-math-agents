@@ -83,7 +83,8 @@ private theorem all_classes_bound
 /-- A linear error is eventually absorbed by the quadratic allowance. -/
 private theorem absorb_linear (C : ℕ) :
     ∀ᶠ m : ℕ in atTop, C*(m+1) ≤ 216*(m+1)^2 := by
-  filter_upwards [eventually_atTop.mpr ⟨C, fun m hm => ?_⟩] with m hm
+  refine eventually_atTop.mpr ⟨C, ?_⟩
+  intro m hm
   have hCm : C ≤ m := hm
   have hcoef : C ≤ 216*(m+1) := by omega
   calc
@@ -106,15 +107,23 @@ theorem central_of_moments :
   letI : Finite A :=
     OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R2.classes_finite
       (2^m) |>.to_subtype
-  have hfull := htotal m
+  have hfull : (Nat.card A)^27 * 2^(8*m^2) ≤
+      2^(2*m^3 + C₀*(m+1)) := by
+    simpa only [A] using htotal m
   have hsubset : D.ncard ≤ Nat.card A := ncard_le_ambient D
+  have hp : 1 ≤ 2^(8*m^2) := Nat.succ_le_iff.mpr (Nat.two_pow_pos _)
+  have h' : (Nat.card A)^27 ≤ 2^(2*m^3 + C₀*(m+1)) := by
+    calc
+      (Nat.card A)^27 = (Nat.card A)^27 * 1 := by simp
+      _ ≤ (Nat.card A)^27 * 2^(8*m^2) :=
+        Nat.mul_le_mul_left _ hp
+      _ ≤ _ := hfull
   calc
     D.ncard^27 ≤ (Nat.card A)^27 :=
       Nat.pow_le_pow_left hsubset
-    _ ≤ 2^(2*m^3 + C₀*(m+1)) := by
-      have hp : 1 ≤ 2^(8*m^2) := Nat.succ_le_iff.mpr (Nat.two_pow_pos _)
-      have h' := Nat.le_of_mul_le_mul_right hfull (Nat.two_pow_pos _)
-      exact h'.trans (Nat.pow_le_pow_right (by decide) (by omega))
+    _ ≤ 2^(2*m^3 + C₀*(m+1)) := h'
+    _ ≤ 2^(2*m^3 + 216*(m+1)^2) :=
+      Nat.pow_le_pow_right (by decide) (Nat.add_le_add_left hm _)
 
 theorem exterior_of_moments :
     MomentRoot → MomentWide → MomentRemainder → ExteriorPopulation := by
@@ -131,15 +140,22 @@ theorem exterior_of_moments :
   letI : Finite A :=
     OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R2.classes_finite
       (2^m) |>.to_subtype
-  have hfull := htotal m
+  have hfull : (Nat.card A)^27 * 2^(8*m^2) ≤
+      2^(2*m^3 + C₀*(m+1)) := by
+    simpa only [A] using htotal m
   have hsubset : Dᶜ.ncard ≤ Nat.card A := ncard_le_ambient Dᶜ
+  have hp : 1 ≤ 2^(8*m^2) := Nat.succ_le_iff.mpr (Nat.two_pow_pos _)
+  have h' : (Nat.card A)^27 ≤ 2^(2*m^3 + C₀*(m+1)) := by
+    calc
+      (Nat.card A)^27 = (Nat.card A)^27 * 1 := by simp
+      _ ≤ (Nat.card A)^27 * 2^(8*m^2) :=
+        Nat.mul_le_mul_left _ hp
+      _ ≤ _ := hfull
   calc
     Dᶜ.ncard^27 ≤ (Nat.card A)^27 :=
       Nat.pow_le_pow_left hsubset
-    _ ≤ 2^(2*m^3 + C₀*(m+1)) := by
-      have hp : 1 ≤ 2^(8*m^2) := Nat.succ_le_iff.mpr (Nat.two_pow_pos _)
-      have h' : (Nat.card A)^27 ≤ 2^(2*m^3 + C₀*(m+1)) :=
-        Nat.le_of_mul_le_mul_right hfull (Nat.two_pow_pos _)
-      exact h'
+    _ ≤ 2^(2*m^3 + C₀*(m+1)) := h'
+    _ ≤ 2^(2*m^3 + 216*(m+1)^2) :=
+      Nat.pow_le_pow_right (by decide) (Nat.add_le_add_left hm _)
 
 end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R1_H1_R1_H1_R1
