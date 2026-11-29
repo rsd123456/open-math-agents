@@ -1742,23 +1742,23 @@ private structure PrescribedSylowSizes {J : Type} (prime : J → ℕ) (n : ℕ) 
   size : ∀ j, Nat.card (P j) = prime j ^ n.factorization (prime j)
   cover : ∀ p : ℕ, p.Prime → p ∣ n → ∃ j, prime j = p
 
-structure ChiefLabel {J : Type} (n : ℕ) (P : J → FiniteGrp.{0}) where
+private structure ChiefLabel {J : Type} (n : ℕ) (P : J → FiniteGrp.{0}) where
   coordinate : J
   k : ℕ
   k_gt : 1 < k
   k_le : k ≤ n
   kernels : KernelLabel P coordinate k
 
-noncomputable def ChiefLabel.models {J : Type} {n : ℕ} {P : J → FiniteGrp.{0}}
+private noncomputable def ChiefLabel.models {J : Type} {n : ℕ} {P : J → FiniteGrp.{0}}
     (D : ChiefLabel n P) (j : J) : FiniteGrp.{0} := D.kernels.models j
 
-noncomputable def ChiefLabel.quotientMap {J : Type} {n : ℕ} {P : J → FiniteGrp.{0}}
+private noncomputable def ChiefLabel.quotientMap {J : Type} {n : ℕ} {P : J → FiniteGrp.{0}}
     (D : ChiefLabel n P) (j : J) : P j →* D.models j := by
   let _ := D.kernels.normal j
   exact QuotientGroup.mk' (D.kernels.K j)
 
 /-- Data for one step of the chief-kernel encoding of a marked group. -/
-structure ChiefPacket {J : Type} {n : ℕ} {P : J → FiniteGrp.{0}} (prime : J → ℕ)
+private structure ChiefPacket {J : Type} {n : ℕ} {P : J → FiniteGrp.{0}} (prime : J → ℕ)
     (x : MarkedClass n P) (D : ChiefLabel n P) where
   source : Marked n P
   source_class : Quotient.mk (markedSetoid n P) source = x
@@ -1960,7 +1960,7 @@ private theorem prod_dvd_of_pairwise_coprime {α : Type*} [DecidableEq α]
 
 /- ### Section B: Ordered products, internal direct products, and socle decomposition -/
 
-def prodOfFn {H : Type*} [Monoid H] : ∀ {k : ℕ}, (Fin k → H) → H
+private def prodOfFn {H : Type*} [Monoid H] : ∀ {k : ℕ}, (Fin k → H) → H
   | 0, _ => 1
   | _ + 1, x => prodOfFn (Fin.init x) * x (Fin.last _)
 
@@ -2697,7 +2697,7 @@ private theorem aut_maps_factor_unique (hnc : ∀ i, ¬ IsMulCommutative (T i))
       _ = ⊥ := factorSubgroup_inf_eq_bot T hdiff
   exact (Subgroup.isSimpleGroup_iff.mp (factorSubgroup_simple T j')).1 hbot
 
-noncomputable def autPermHom (hnc : ∀ i, ¬ IsMulCommutative (T i)) :
+private noncomputable def autPermHom (hnc : ∀ i, ¬ IsMulCommutative (T i)) :
     MulAut (ProdGrp T) →* Equiv.Perm (Fin k) := by
   classical
   let φ (α : MulAut (ProdGrp T)) (i : Fin k) : Fin k :=
@@ -2876,20 +2876,20 @@ theorem sylows_generate_top {J : Type} {G : Type} [Group G] [Finite G]
   have heq : Nat.card H = Nat.card G := le_antisymm H.card_le_card_group hge
   exact Subgroup.eq_top_of_card_eq H heq
 
-abbrev SimpleClass (s : ℕ) :=
+private abbrev SimpleClass (s : ℕ) :=
   {z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} | Nat.card G = s} //
     IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}
 
-abbrev OrderTuple (r k : ℕ) :=
+private abbrev OrderTuple (r k : ℕ) :=
   {s : Fin k → Fin (2 ^ r) // (∏ i : Fin k, (s i).val) < 2 ^ r}
 
-abbrev SocleSig (r : ℕ) :=
+private abbrev SocleSig (r : ℕ) :=
   (k : Fin r) × (s : OrderTuple r k.val) × ((i : Fin k.val) → SimpleClass (s.val i).val)
 
-noncomputable abbrev socleFactor {r : ℕ} (σ : SocleSig r) (i : Fin σ.1.val) : FiniteGrp.{0} :=
+private noncomputable abbrev socleFactor {r : ℕ} (σ : SocleSig r) (i : Fin σ.1.val) : FiniteGrp.{0} :=
   (σ.2.2 i).val.property.choose
 
-noncomputable abbrev socleAmbient {r : ℕ} (σ : SocleSig r) :=
+private noncomputable abbrev socleAmbient {r : ℕ} (σ : SocleSig r) :=
   MulAut ((i : Fin σ.1.val) → socleFactor σ i)
 
 theorem card_socleSig_le
@@ -3106,7 +3106,7 @@ theorem card_ambient_tuples_le
           (by rw [pow_two]; nlinarith [hsum_log])
     _ = 2 ^ (9 * r ^ 2) := by rw [← pow_add, ← pow_add]; congr 1; ring
 
-def isRadicalFreeClass {n : ℕ} {J : Type} {P : J → FiniteGrp.{0}} : MarkedClass n P → Prop :=
+private def isRadicalFreeClass {n : ℕ} {J : Type} {P : J → FiniteGrp.{0}} : MarkedClass n P → Prop :=
   Quotient.lift (fun M => RadicalFree M.group)
     (fun _ _ ⟨e, _⟩ => propext ⟨radicalFree_of_mulEquiv e, radicalFree_of_mulEquiv e.symm⟩)
 
