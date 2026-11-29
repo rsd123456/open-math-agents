@@ -31,6 +31,7 @@ theorem no_small_simple_types : H2 := by
   intro s hs
   constructor
   intro z
+  letI : IsSimpleGroup (z.val.property.choose : Type) := z.property.1
   have h : 1 < Nat.card z.val.property.choose := Finite.one_lt_card
   rw [z.val.property.choose_spec.1] at h
   omega
