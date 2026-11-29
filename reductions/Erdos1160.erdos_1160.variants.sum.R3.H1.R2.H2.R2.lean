@@ -1089,14 +1089,14 @@ namespace Erdos1160ChiefSeries
 
 /-- A chief kernel changes exactly one abstract Sylow model. Keeping the full
 subgroup tuple avoids transporting the other coordinates. -/
-structure KernelLabel {J : Type} (P : J → FiniteGrp.{0}) (j₀ : J) (k : ℕ) where
+private structure KernelLabel {J : Type} (P : J → FiniteGrp.{0}) (j₀ : J) (k : ℕ) where
   K : ∀ j, Subgroup (P j)
   normal : ∀ j, (K j).Normal
   size : Nat.card (K j₀) = k
   trivial : ∀ j ≠ j₀, K j = ⊥
 
 /-- Abstract Sylow models of the resulting quotient. -/
-noncomputable def KernelLabel.models {J : Type} {P : J → FiniteGrp.{0}} {j₀ : J} {k : ℕ}
+private noncomputable def KernelLabel.models {J : Type} {P : J → FiniteGrp.{0}} {j₀ : J} {k : ℕ}
     (L : KernelLabel P j₀ k) (j : J) : FiniteGrp.{0} := by
   let _ := L.normal j
   exact FiniteGrp.of ((P j) ⧸ L.K j)
@@ -1124,7 +1124,7 @@ theorem kernelLabel_finite_card {J : Type} (P : J → FiniteGrp.{0}) (j₀ : J) 
     (subgroup_choices_card (P j₀) k)⟩
 
 /-- A normal kernel contained in a mark is identified with the marked kernel. -/
-noncomputable def kernelMarkEquiv {P G : Type*} [Group P] [Group G] (m : P →* G)
+private noncomputable def kernelMarkEquiv {P G : Type*} [Group P] [Group G] (m : P →* G)
     (hm : Function.Injective m) (A : Subgroup G) [A.Normal] (contains : A ≤ m.range) :
     ((QuotientGroup.mk' A).comp m).ker ≃* A := by
   let K := ((QuotientGroup.mk' A).comp m).ker
@@ -1418,7 +1418,7 @@ variable {P E F Q : Type*} [Group P] [Group E] [Group F] [Group Q]
 
 /-- A marked subgroup containing the extension kernel supplies a model for the
 kernel in the abstract marked subgroup. -/
-def extensionFromMark (m : P →* E) (π : E →* Q) (hm : Function.Injective m)
+private def extensionFromMark (m : P →* E) (π : E →* Q) (hm : Function.Injective m)
     (hπ : Function.Surjective π) (K : Subgroup P) (hK : K = (π.comp m).ker)
     (contains : π.ker ≤ m.range) : GroupExtension K E Q where
   inl := m.comp K.subtype
@@ -1439,7 +1439,7 @@ def extensionFromMark (m : P →* E) (π : E →* Q) (hm : Function.Injective m)
 
 /-- The preimage of the image of a marked subgroup is the original subgroup
 when it contains the entire kernel. -/
-noncomputable def markedPreimage (m : P →* E) (π : E →* Q) (hm : Function.Injective m)
+private noncomputable def markedPreimage (m : P →* E) (π : E →* Q) (hm : Function.Injective m)
     (contains : π.ker ≤ m.range) : P ≃* (π.comp m).range.comap π := by
   have he : (π.comp m).range.comap π = m.range := by
     rw [MonoidHom.range_comp, Subgroup.comap_map_eq_self contains]
