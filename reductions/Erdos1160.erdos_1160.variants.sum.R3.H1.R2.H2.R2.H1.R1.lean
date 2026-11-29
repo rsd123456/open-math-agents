@@ -45,15 +45,16 @@ theorem aut_card_le_sq_of_two_generators
       hx
   simpa [pow_two] using (Nat.card_le_card_of_injective eval heval)
 
-/-- The general two-generator automorphism estimate. -/
+/-- The general two-generator automorphism estimate, restricted to bundled finite groups. -/
 def H2 : Prop :=
-  ∀ (G : Type 0) [Group G] [Finite G] (a b : G),
+  ∀ (G : FiniteGrp.{0}) (a b : G),
     Subgroup.closure ({a, b} : Set G) = ⊤ →
       Nat.card (MulAut G) ≤ (Nat.card G) ^ 2
 
 theorem aut_card_bound : H2 := by
-  intro G _ _ a b hgen
-  exact aut_card_le_sq_of_two_generators hgen
+  intro G a b hgen
+  simpa using
+    (aut_card_le_sq_of_two_generators (G := (G : Type 0)) hgen)
 
 /-- The two-generation property for finite nonabelian simple groups. -/
 def H1 : Prop :=
