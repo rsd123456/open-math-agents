@@ -565,5 +565,7 @@ theorem frequently_sharp_jump_two_power :
 
 end Erdos1160.Growth
 
+/- Kernel-check target: the Higman lower-bound input for the
+alternative extension-template route. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R2.H4 := by
   exact Erdos1160.Growth.adjacent_growth_lower
