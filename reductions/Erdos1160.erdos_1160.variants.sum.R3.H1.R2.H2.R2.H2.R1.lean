@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H2_R2
 
+open CategoryTheory
+
 /-!
 # The exact simple-group census implies the quadratic census
 
@@ -33,7 +35,8 @@ theorem no_small_simple_types : H2 := by
   intro z
   letI : IsSimpleGroup (z.val.property.choose : Type) := z.property.1
   have h : 1 < Nat.card z.val.property.choose := Finite.one_lt_card
-  rw [z.val.property.choose_spec.1] at h
+  have hcard : Nat.card z.val.property.choose = s :=
+    z.val.property.choose_spec.1
   omega
 
 /-- The exact census yields the quadratic bound required by the
