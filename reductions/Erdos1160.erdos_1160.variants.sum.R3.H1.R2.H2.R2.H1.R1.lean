@@ -31,7 +31,8 @@ theorem aut_card_le_sq_of_two_generators
     intro x
     have hx : x ∈ Subgroup.closure ({a, b} : Set G) := by
       rw [hgen]
-      exact Subgroup.mem_top
+      change x ∈ (⊤ : Subgroup G)
+      simp
     exact Subgroup.closure_induction
       (fun y hy => by
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
@@ -44,15 +45,14 @@ theorem aut_card_le_sq_of_two_generators
       hx
   simpa [pow_two] using (Nat.card_le_card_of_injective eval heval)
 
-/-- The general two-generator automorphism estimate, recorded as a step
-so it can be verified and reused independently of the simple-group input. -/
+/-- The general two-generator automorphism estimate. -/
 def H2 : Prop :=
-  ∀ (G : FiniteGrp.{0}) (a b : G),
+  ∀ (G : Type*) [Group G] [Finite G] (a b : G),
     Subgroup.closure ({a, b} : Set G) = ⊤ →
       Nat.card (MulAut G) ≤ (Nat.card G) ^ 2
 
 theorem aut_card_bound : H2 := by
-  intro G a b hgen
+  intro G _ _ a b hgen
   exact aut_card_le_sq_of_two_generators hgen
 
 /-- The two-generation property for finite nonabelian simple groups. -/
@@ -68,7 +68,8 @@ theorem main : H1 → H2 →
   let G : FiniteGrp.{0} := z.val.property.choose
   obtain ⟨a, b, hab⟩ := hgen G z.property.1 z.property.2
   have hcard : Nat.card G = s := z.val.property.choose_spec.1
-  have hbound := hcount G a b hab
+  let α : Type := G
+  have hbound := hcount α a b hab
   simpa [hcard] using hbound
 
 end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H2_R2_H1_R1
