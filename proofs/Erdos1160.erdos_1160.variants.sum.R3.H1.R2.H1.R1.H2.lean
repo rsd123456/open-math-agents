@@ -1,4 +1,6 @@
 import OMAReductions.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H1_R1
+
+/- Recheck the Higman lower-bound leaf with its prerequisite reduction present. -/
 import Mathlib.Algebra.Category.Grp.FiniteGrp
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.QuotientGroup.Basic
