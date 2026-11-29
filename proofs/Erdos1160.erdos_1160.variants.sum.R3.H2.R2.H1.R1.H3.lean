@@ -10341,5 +10341,7 @@ theorem solution_holds : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R2_H1_R1.
 
 end MomentRest
 
+/- Kernel-check target: the third population bound in the class-two
+automorphism moment estimate for groups of order a power of two. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R2_H1_R1.H3 :=
   MomentRest.solution_holds
