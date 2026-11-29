@@ -393,6 +393,9 @@ theorem higman_lower_all (m : ℕ) (hm : 3 ≤ m) :
 
 end Erdos1160Growth.SharpFamily
 
+/- Kernel-check target: the Higman lower bound used by the fixed-cofactor
+moment comparison. The class-two central-extension count is made explicit
+in this file. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R2.H3 := by
   apply Filter.eventually_atTop.mpr
   refine ⟨3, fun m hm => ?_⟩
