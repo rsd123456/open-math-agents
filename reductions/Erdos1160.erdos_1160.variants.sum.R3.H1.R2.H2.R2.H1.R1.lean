@@ -68,10 +68,9 @@ theorem main : H1 → H2 →
   intro hgen hcount s z
   let G : FiniteGrp.{0} := z.val.property.choose
   obtain ⟨a, b, hab⟩ := hgen G z.property.1 z.property.2
-  have hcard : Nat.card (↑G.toGrp) = s := z.val.property.choose_spec.1
+  have hcard : Nat.card G = s := z.val.property.choose_spec.1
   calc
-    Nat.card (MulAut (↑G.toGrp)) ≤ Nat.card (↑G.toGrp) ^ 2 :=
-      hcount (↑G.toGrp) a b hab
+    Nat.card (MulAut G) ≤ Nat.card G ^ 2 := hcount G a b hab
     _ = s ^ 2 := by rw [hcard]
 
 end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H2_R2_H1_R1
