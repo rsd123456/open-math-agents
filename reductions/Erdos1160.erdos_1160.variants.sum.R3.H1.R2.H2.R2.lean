@@ -305,7 +305,7 @@ private theorem normalForm_bijective : Function.Bijective (normalForm S σ) := b
     exact ⟨(a.toAdd, S.rightHom x), by simp [normalForm, ha]⟩
 
 /-- The factor set of a section of a group extension with abelian kernel. -/
-noncomputable def factorSet (g h : G) : M :=
+private noncomputable def factorSet (g h : G) : M :=
   (Classical.choose (σ.mul_mul_mul_inv_mem_range_inl g h)).toAdd
 
 omit [DistribMulAction G M] in
@@ -730,7 +730,7 @@ private theorem conjugation_ker (S : GroupExtension (Multiplicative M) G Q) :
   rw [← map_mul, ← map_inv, ← map_mul, mul_comm a b, mul_assoc, mul_inv_cancel, mul_one]
 
 /-- Conjugation on an abelian kernel factors through the quotient. -/
-noncomputable def quotientConjugation (S : GroupExtension (Multiplicative M) G Q) :
+private noncomputable def quotientConjugation (S : GroupExtension (Multiplicative M) G Q) :
     Q →* MulAut (Multiplicative M) :=
   S.rightHom.liftOfSurjective S.rightHom_surjective ⟨S.conjAct, conjugation_ker S⟩
 
@@ -747,7 +747,7 @@ private def addMap (f : MulAut (Multiplicative M)) : M →+ M where
 variable {p : ℕ} [Module (ZMod p) M]
 
 /-- The representation of the quotient on an elementary abelian kernel. -/
-noncomputable def kernelRepresentation (S : GroupExtension (Multiplicative M) G Q) :
+private noncomputable def kernelRepresentation (S : GroupExtension (Multiplicative M) G Q) :
     Representation (ZMod p) Q M where
   toFun q := (addMap (quotientConjugation S q)).toZModLinearMap p
   map_one' := by rw [map_one]; ext x; rfl
@@ -883,7 +883,7 @@ end Erdos1160ChiefSeries
 namespace Erdos1160ChiefSeries
 
 /-- A group is radical-free if it has no nontrivial abelian normal subgroup. -/
-def RadicalFree (G : Type*) [Group G] : Prop :=
+private def RadicalFree (G : Type*) [Group G] : Prop :=
   ∀ A : Subgroup G, A.Normal → IsMulCommutative A → A = ⊥
 
 /-- Any finite group that is not radical-free has a minimal nontrivial normal
@@ -1040,7 +1040,7 @@ namespace Erdos1160ChiefSeries
 variable {P G : Type*} [Group P] [Group G]
 
 /-- A mark of the correct prime-power size identifies a Sylow subgroup. -/
-def sylowOfMark [Finite G] {p : ℕ} [Fact p.Prime] (f : P →* G) (hf : Function.Injective f)
+private def sylowOfMark [Finite G] {p : ℕ} [Fact p.Prime] (f : P →* G) (hf : Function.Injective f)
     (size : Nat.card P = p^(Nat.card G).factorization p) : Sylow p G :=
   Sylow.ofCard f.range ((Nat.card_congr (MonoidHom.ofInjective hf).toEquiv).symm.trans size)
 
