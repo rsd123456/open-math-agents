@@ -2893,8 +2893,8 @@ noncomputable abbrev socleAmbient {r : ℕ} (σ : SocleSig r) :=
   MulAut ((i : Fin σ.1.val) → socleFactor σ i)
 
 theorem card_socleSig_le
-    (hSimples : ∀ s : ℕ, Nat.card (SimpleClass s) ≤ s ^ 2) (r : ℕ) :
-    Finite (SocleSig r) ∧ Nat.card (SocleSig r) ≤ 2 ^ (r ^ 2 + 3 * r) := by
+    (hSimples : ∀ s : ℕ, Nat.card (SimpleClass s) ≤ 64 * s ^ 2) (r : ℕ) :
+    Finite (SocleSig r) ∧ Nat.card (SocleSig r) ≤ 2 ^ (r ^ 2 + 9 * r) := by
   classical
   let _ (s : ℕ) : Finite (SimpleClass s) := by
     have hfin : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
@@ -2912,14 +2912,26 @@ theorem card_socleSig_le
         2 ^ (r ^ 2 + 2 * r) := by
     rw [Nat.card_sigma]
     have hinner (s : OrderTuple r k.val) :
-        Nat.card ((i : Fin k.val) → SimpleClass (s.val i).val) ≤ 2 ^ (2 * r) := by
+        Nat.card ((i : Fin k.val) → SimpleClass (s.val i).val) ≤ 2 ^ (8 * r) := by
       rw [Nat.card_pi]
+      have h64 : (∏ i : Fin k.val, (64 : ℕ)) = 64 ^ k.val := by simp
+      have hprod : (∏ i : Fin k.val, (s.val i).val ^ 2) ≤ (2 ^ r) ^ 2 := by
+        rw [Finset.prod_pow]
+        exact Nat.pow_le_pow_left s.property.le 2
       calc
         (∏ i : Fin k.val, Nat.card (SimpleClass (s.val i).val))
-            ≤ ∏ i : Fin k.val, (s.val i).val ^ 2 := Finset.prod_le_prod' (fun i _ => hSimples _)
-        _ = (∏ i : Fin k.val, (s.val i).val) ^ 2 := (Finset.prod_pow _ _ _)
-        _ ≤ (2 ^ r) ^ 2 := Nat.pow_le_pow_left s.property.le 2
-        _ = 2 ^ (2 * r) := by rw [← pow_mul, Nat.mul_comm]
+            ≤ ∏ i : Fin k.val, (64 * (s.val i).val ^ 2) :=
+              Finset.prod_le_prod' (fun i _ => hSimples _)
+        _ = (∏ i : Fin k.val, (64 : ℕ)) *
+              (∏ i : Fin k.val, (s.val i).val ^ 2) := by rw [Finset.prod_mul_distrib]
+        _ = 64 ^ k.val * (∏ i : Fin k.val, (s.val i).val ^ 2) := by rw [h64]
+        _ ≤ 64 ^ r * (2 ^ r) ^ 2 :=
+              Nat.mul_le_mul
+                (Nat.pow_le_pow_right (by decide : 1 ≤ 64) k.isLt.le) hprod
+        _ = 2 ^ (8 * r) := by
+              rw [show 64 = 2 ^ 6 by norm_num, pow_mul, pow_mul, ← pow_add]
+              congr 1
+              ring
     have hOT : Fintype.card (OrderTuple r k.val) ≤ 2 ^ (r ^ 2) := by
       calc
         Fintype.card (OrderTuple r k.val) ≤ Fintype.card (Fin k.val → Fin (2 ^ r)) :=
@@ -3140,7 +3152,7 @@ private theorem marked_equiv_of_code_eq {r n : ℕ} {J : Type} {P : J → Finite
   exact h1.trans (DFunLike.congr_fun (hcomp j) a)
 
 theorem radicalFree_marked_bound
-    (hSimples : ∀ s : ℕ, Nat.card (SimpleClass s) ≤ s ^ 2)
+    (hSimples : ∀ s : ℕ, Nat.card (SimpleClass s) ≤ 64 * s ^ 2)
     (hAut : ∀ (s : ℕ) (z : SimpleClass s), Nat.card (MulAut z.val.property.choose) ≤ s ^ 2)
     {J : Type} [Fintype J] [DecidableEq J]
     (prime : J → ℕ) (pr : ∀ j, (prime j).Prime) (different : Function.Injective prime)
@@ -3232,8 +3244,8 @@ theorem radicalFree_marked_bound
       Finset.sum_le_sum (fun τ _ => (card_ambient_tuples_le hAut prime pr different P valid hnr τ).2)
     _ = Nat.card (SocleSig r) * 2 ^ (9 * r ^ 2) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id, ← Nat.card_eq_fintype_card]
-    _ ≤ 2 ^ (r ^ 2 + 3 * r) * 2 ^ (9 * r ^ 2) := Nat.mul_le_mul_right _ hcardSig
-    _ = 2 ^ (10 * r ^ 2 + 3 * r) := by rw [← pow_add]; congr 1; ring
+    _ ≤ 2 ^ (r ^ 2 + 9 * r) * 2 ^ (9 * r ^ 2) := Nat.mul_le_mul_right _ hcardSig
+    _ = 2 ^ (10 * r ^ 2 + 9 * r) := by rw [← pow_add]; congr 1; ring
     _ ≤ 2 ^ (13 * (r + 1) ^ 2) := Nat.pow_le_pow_right (by decide) (by nlinarith)
 
 end Erdos1160ChiefSeries
@@ -3464,7 +3476,7 @@ set_option maxHeartbeats 2000000 in
 /-- Strong induction on the marked group order for all finite groups, peeling
 minimal elementary abelian normal subgroups down to the radical-free base case. -/
 theorem marked_profile_recursive_bound
-    (hSimples : ∀ s : ℕ, Nat.card (SimpleClass s) ≤ s ^ 2)
+    (hSimples : ∀ s : ℕ, Nat.card (SimpleClass s) ≤ 64 * s ^ 2)
     (hAut : ∀ (s : ℕ) (z : SimpleClass s), Nat.card (MulAut z.val.property.choose) ≤ s ^ 2)
     {J : Type} [Fintype J] [DecidableEq J]
     (prime : J → ℕ) (pr : ∀ j, (prime j).Prime) (different : Function.Injective prime)
