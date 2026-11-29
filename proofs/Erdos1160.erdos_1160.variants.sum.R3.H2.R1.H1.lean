@@ -77,6 +77,9 @@ theorem equiv_of_factor {N G E E' : Type*} [Group N] [Group G] [Group E] [Group 
 end Erdos1160FactorSets
 
 open Erdos1160FactorSets in
+/- Kernel-check target: the fixed-action extension-class encoding.
+The proof normalizes lifts of quotient generators and injects extension
+classes into central factor-set data. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1.H1 := by
   intro N H I D S action hact hinj
   classical
