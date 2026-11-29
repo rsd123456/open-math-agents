@@ -828,6 +828,9 @@ end Erdos1160.FixedCofactor
 
 open Filter Finset CategoryTheory Erdos1160
 
+/- Kernel-check target: the fixed-cofactor Sylow-core template count.
+For each finite quotient template, the extension class is encoded by its
+central factor-set data; the polynomial comparison is discharged below. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R2.H2 := by
   intro q hq
   obtain ⟨R,E,h⟩ := Erdos1160.FixedCofactor.fixed_moment_sum q hq
