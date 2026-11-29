@@ -29,14 +29,14 @@ namespace OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H2_R1
 def H1 : Prop := ∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S →
   ∃ u v : S, Subgroup.closure ({u,v} : Set S) = ⊤
 
-/-- At most two nonisomorphic finite nonabelian simple groups have the same order. -/
-def H2 : Prop := ∀ s : ℕ, Nat.card ({z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} | Nat.card G = s} // IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}) ≤ 2
+/-- A crude polynomial census for finite nonabelian simple groups suffices; the CFSG catalogue should give this weaker bound by counting family, rank, and field-size parameters. -/
+def H2 : Prop := ∀ s : ℕ, Nat.card ({z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} | Nat.card G = s} // IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}) ≤ 64 * s ^ 2
 
 /-- Polynomial control of simple groups and their automorphisms bounds the cost of
 assembling independently prescribed Sylow types into a group of mixed order. -/
 def H3 : Prop :=
   let simples := fun s : ℕ => {z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} | Nat.card G = s} // IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}
-  (∀ s : ℕ, Nat.card (simples s) ≤ s^2) →
+  (∀ s : ℕ, Nat.card (simples s) ≤ 64 * s^2) →
   (∀ (s : ℕ) (z : simples s), Nat.card (MulAut z.val.property.choose) ≤ s^2) →
   ∃ C : ℕ, ∀ a q m : ℕ, Odd q → 2^a*q < 2^m →
     g (2^a*q) ≤ (g (2^a)*(∏ p ∈ q.primeFactors, g (p^q.factorization p)))*2^(C*(m+1)^2)
@@ -77,18 +77,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1160_erdos_1160_variants_s
   let simples := fun s : ℕ =>
     {z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} | Nat.card G = s} //
       IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}
-  have census (s : ℕ) : Nat.card (simples s) ≤ s ^ 2 := by
-    by_cases small : s < 2
-    · have : IsEmpty (simples s) := by
-        constructor
-        intro z
-        have := z.property.1
-        have h : 1 < Nat.card z.val.property.choose := Finite.one_lt_card
-        rw [z.val.property.choose_spec.1] at h
-        omega
-      simp
-    · have : 2 ≤ s := by omega
-      exact (types s).trans (by nlinarith)
+  have census (s : ℕ) : Nat.card (simples s) ≤ 64 * s ^ 2 := types s
   have aut (s : ℕ) (z : simples s) : Nat.card (MulAut z.val.property.choose) ≤ s ^ 2 := by
     have := z.property.1
     obtain ⟨u, v, huv⟩ := pair z.val.property.choose z.property.2
