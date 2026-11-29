@@ -3873,5 +3873,7 @@ end MomentRoot
 
 end
 
+/- Kernel-check target: the first population estimate for the minimal-normal
+extension split in the alternative fixed-cofactor route. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R2.H1 :=
   MomentRoot.main_moment
