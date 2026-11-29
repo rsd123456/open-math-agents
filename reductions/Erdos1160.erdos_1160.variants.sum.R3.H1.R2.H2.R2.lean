@@ -3700,7 +3700,7 @@ Unlike the sibling reduction, this path does not ask for two-generation of every
 finite nonabelian simple group or the exact same-order uniqueness theorem.
 Instead it takes direct polynomial bounds for the automorphism groups and for
 the number of simple isomorphism types of a fixed order. The socle-signature
-count has been adjusted to accommodate the quadratic census bound 64 * s^2;
+count has been adjusted to accommodate the explicit bound 64 times s squared;
 the remaining global exponent still fits the existing quadratic overhead.
 -/
 
