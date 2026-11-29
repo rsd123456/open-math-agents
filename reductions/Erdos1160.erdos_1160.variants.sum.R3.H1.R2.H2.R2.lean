@@ -1615,11 +1615,11 @@ open scoped BigOperators
 
 namespace Erdos1160ChiefSeries
 
-abbrev IsoClass := Quotient (isIsomorphicSetoid FiniteGrp.{0})
+private abbrev IsoClass := Quotient (isIsomorphicSetoid FiniteGrp.{0})
 
-def cls (G : FiniteGrp.{0}) : IsoClass := Quotient.mk _ G
+private def cls (G : FiniteGrp.{0}) : IsoClass := Quotient.mk _ G
 
-def orderClasses (n : ℕ) : Set IsoClass := cls '' {G : FiniteGrp.{0} | Nat.card G = n}
+private def orderClasses (n : ℕ) : Set IsoClass := cls '' {G : FiniteGrp.{0} | Nat.card G = n}
 
 private theorem cls_eq_of_mulEquiv {X Y : FiniteGrp.{0}} (e : X ≃* Y) : cls X = cls Y :=
   Quotient.sound ⟨InducedCategory.isoMk (F := FiniteGrp.toGrp) e.toGrpIso⟩
@@ -1648,7 +1648,7 @@ theorem orderClasses_finite (n : ℕ) : (orderClasses n).Finite := by
     exact f
   exact (Set.finite_range c).subset cover
 
-noncomputable def representative {n : ℕ} (x : orderClasses n) : FiniteGrp.{0} :=
+private noncomputable def representative {n : ℕ} (x : orderClasses n) : FiniteGrp.{0} :=
   Classical.choose x.property
 
 theorem representative_cls {n : ℕ} (x : orderClasses n) : cls (representative x) = x.val :=
@@ -1657,7 +1657,7 @@ theorem representative_cls {n : ℕ} (x : orderClasses n) : cls (representative 
 theorem representative_card {n : ℕ} (x : orderClasses n) : Nat.card (representative x) = n :=
   (Classical.choose_spec x.property).1
 
-abbrev Profile (n : ℕ) := (p : n.primeFactors) → orderClasses ((p : ℕ)^n.factorization p)
+private abbrev Profile (n : ℕ) := (p : n.primeFactors) → orderClasses ((p : ℕ)^n.factorization p)
 
 
 /-- A group with injections identifying the specified abstract Sylow groups in it. -/
