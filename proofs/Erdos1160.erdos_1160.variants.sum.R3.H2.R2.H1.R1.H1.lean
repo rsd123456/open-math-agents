@@ -9617,5 +9617,8 @@ def SelectedLeaf : Prop := ∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,
 theorem selected_leaf : SelectedLeaf := root_actor_moment_bound
 end Erdos1160.ClassTwoMoments.Nine
 
+/- Kernel-check target: the central class-two population contributes the
+automorphism moments needed by the fixed-cofactor comparison. This file
+formalizes the root population estimate and its finite classification. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R2_H1_R1.H1 :=
   Erdos1160.ClassTwoMoments.Nine.selected_leaf
