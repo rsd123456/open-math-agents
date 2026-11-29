@@ -2909,7 +2909,7 @@ theorem card_socleSig_le
   rw [Nat.card_sigma]
   have hstep (k : Fin r) :
       Nat.card ((s : OrderTuple r k.val) × ((i : Fin k.val) → SimpleClass (s.val i).val)) ≤
-        2 ^ (r ^ 2 + 2 * r) := by
+        2 ^ (r ^ 2 + 8 * r) := by
     rw [Nat.card_sigma]
     have hinner (s : OrderTuple r k.val) :
         Nat.card ((i : Fin k.val) → SimpleClass (s.val i).val) ≤ 2 ^ (8 * r) := by
@@ -2942,16 +2942,16 @@ theorem card_socleSig_le
           (by rw [pow_two]; exact Nat.mul_le_mul_left r k.isLt.le)
     calc
       (∑ s : OrderTuple r k.val, Nat.card ((i : Fin k.val) → SimpleClass (s.val i).val))
-          ≤ ∑ _s : OrderTuple r k.val, 2 ^ (2 * r) := Finset.sum_le_sum (fun s _ => hinner s)
-      _ = Fintype.card (OrderTuple r k.val) * 2 ^ (2 * r) := by simp
-      _ ≤ 2 ^ (r ^ 2) * 2 ^ (2 * r) := Nat.mul_le_mul_right _ hOT
-      _ = 2 ^ (r ^ 2 + 2 * r) := (pow_add _ _ _).symm
+          ≤ ∑ _s : OrderTuple r k.val, 2 ^ (8 * r) := Finset.sum_le_sum (fun s _ => hinner s)
+      _ = Fintype.card (OrderTuple r k.val) * 2 ^ (8 * r) := by simp
+      _ ≤ 2 ^ (r ^ 2) * 2 ^ (8 * r) := Nat.mul_le_mul_right _ hOT
+      _ = 2 ^ (r ^ 2 + 8 * r) := (pow_add _ _ _).symm
   calc
     (∑ k : Fin r, Nat.card ((s : OrderTuple r k.val) × ((i : Fin k.val) → SimpleClass (s.val i).val)))
-        ≤ ∑ _k : Fin r, 2 ^ (r ^ 2 + 2 * r) := Finset.sum_le_sum (fun k _ => hstep k)
-    _ = r * 2 ^ (r ^ 2 + 2 * r) := by simp
-    _ ≤ 2 ^ r * 2 ^ (r ^ 2 + 2 * r) := Nat.mul_le_mul_right _ r.lt_two_pow_self.le
-    _ = 2 ^ (r ^ 2 + 3 * r) := by rw [← pow_add]; congr 1; ring
+        ≤ ∑ _k : Fin r, 2 ^ (r ^ 2 + 8 * r) := Finset.sum_le_sum (fun k _ => hstep k)
+    _ = r * 2 ^ (r ^ 2 + 8 * r) := by simp
+    _ ≤ 2 ^ r * 2 ^ (r ^ 2 + 8 * r) := Nat.mul_le_mul_right _ r.lt_two_pow_self.le
+    _ = 2 ^ (r ^ 2 + 9 * r) := by rw [← pow_add]; congr 1; ring
 
 theorem card_ambient_tuples_le
     (hAut : ∀ (s : ℕ) (z : SimpleClass s), Nat.card (MulAut z.val.property.choose) ≤ s ^ 2)
