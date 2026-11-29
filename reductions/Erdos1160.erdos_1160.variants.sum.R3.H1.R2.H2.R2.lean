@@ -1661,13 +1661,13 @@ private abbrev Profile (n : ℕ) := (p : n.primeFactors) → orderClasses ((p : 
 
 
 /-- A group with injections identifying the specified abstract Sylow groups in it. -/
-structure Marked (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) where
+private structure Marked (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) where
   group : FiniteGrp.{0}
   size : Nat.card group = n
   mark : ∀ i : I, P i →* group
   mark_injective : ∀ i, Function.Injective (mark i)
 
-def markedSetoid (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) : Setoid (Marked n P) where
+private def markedSetoid (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) : Setoid (Marked n P) where
   r X Y := ∃ e : X.group ≃* Y.group, ∀ i x, e (X.mark i x) = Y.mark i x
   iseqv := by
     refine ⟨?_, ?_, ?_⟩
@@ -1681,9 +1681,9 @@ def markedSetoid (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) : Setoid (Marked
       obtain ⟨f,hf⟩ := h₂
       exact ⟨e.trans f, fun i x => by rw [MulEquiv.trans_apply, he, hf]⟩
 
-abbrev MarkedClass (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) := Quotient (markedSetoid n P)
+private abbrev MarkedClass (n : ℕ) {I : Type} (P : I → FiniteGrp.{0}) := Quotient (markedSetoid n P)
 
-def forgetMarked {n : ℕ} {I : Type} {P : I → FiniteGrp.{0}} : MarkedClass n P → IsoClass :=
+private def forgetMarked {n : ℕ} {I : Type} {P : I → FiniteGrp.{0}} : MarkedClass n P → IsoClass :=
   Quotient.lift (fun X => cls X.group) (fun _ _ e => cls_eq_of_mulEquiv e.choose)
 
 private theorem profile_cover (n : ℕ) : orderClasses n ⊆
@@ -1737,7 +1737,7 @@ end Erdos1160ChiefSeries
 
 namespace Erdos1160ChiefSeries
 
-structure PrescribedSylowSizes {J : Type} (prime : J → ℕ) (n : ℕ) (P : J → FiniteGrp.{0}) : Prop where
+private structure PrescribedSylowSizes {J : Type} (prime : J → ℕ) (n : ℕ) (P : J → FiniteGrp.{0}) : Prop where
   positive : 0 < n
   size : ∀ j, Nat.card (P j) = prime j ^ n.factorization (prime j)
   cover : ∀ p : ℕ, p.Prime → p ∣ n → ∃ j, prime j = p
