@@ -45,16 +45,15 @@ theorem aut_card_le_sq_of_two_generators
       hx
   simpa [pow_two] using (Nat.card_le_card_of_injective eval heval)
 
-/-- The general two-generator automorphism estimate, restricted to bundled finite groups. -/
+/-- The general two-generator automorphism estimate. -/
 def H2 : Prop :=
-  ∀ (G : FiniteGrp.{0}) (a b : G),
+  ∀ (G : Type 0) [Group G] [Finite G] (a b : G),
     Subgroup.closure ({a, b} : Set G) = ⊤ →
       Nat.card (MulAut G) ≤ (Nat.card G) ^ 2
 
 theorem aut_card_bound : H2 := by
-  intro G a b hgen
-  simpa using
-    (aut_card_le_sq_of_two_generators (G := (G : Type 0)) hgen)
+  intro G _ _ a b hgen
+  exact aut_card_le_sq_of_two_generators hgen
 
 /-- The two-generation property for finite nonabelian simple groups. -/
 def H1 : Prop :=
@@ -68,9 +67,10 @@ theorem main : H1 → H2 →
   intro hgen hcount s z
   let G : FiniteGrp.{0} := z.val.property.choose
   obtain ⟨a, b, hab⟩ := hgen G z.property.1 z.property.2
-  have hcard : Nat.card G = s := z.val.property.choose_spec.1
+  have hcard : Nat.card (G : Type 0) = s := z.val.property.choose_spec.1
   calc
-    Nat.card (MulAut G) ≤ Nat.card G ^ 2 := hcount G a b hab
+    Nat.card (MulAut (G : Type 0)) ≤ Nat.card (G : Type 0) ^ 2 :=
+      hcount (G : Type 0) a b hab
     _ = s ^ 2 := by rw [hcard]
 
 end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H2_R2_H1_R1
