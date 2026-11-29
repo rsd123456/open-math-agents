@@ -2924,6 +2924,8 @@ end Erdos1160Growth.LowerTriangularUpper
 open Erdos1160Growth.LowerTriangularUpper CategoryTheory
 open scoped commutatorElement
 
+/- Kernel-check target: the Frattini-root population is injected into the
+finite census of Frattini order and Frattini index classes. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H1_R1_H1_R1.H1 := by
   classical
   apply Filter.eventually_atTop.mpr
