@@ -47,7 +47,7 @@ theorem aut_card_le_sq_of_two_generators
 
 /-- The general two-generator automorphism estimate. -/
 def H2 : Prop :=
-  ∀ (G : Type*) [Group G] [Finite G] (a b : G),
+  ∀ (G : Type 0) [Group G] [Finite G] (a b : G),
     Subgroup.closure ({a, b} : Set G) = ⊤ →
       Nat.card (MulAut G) ≤ (Nat.card G) ^ 2
 
@@ -68,7 +68,7 @@ theorem main : H1 → H2 →
   let G : FiniteGrp.{0} := z.val.property.choose
   obtain ⟨a, b, hab⟩ := hgen G z.property.1 z.property.2
   have hcard : Nat.card G = s := z.val.property.choose_spec.1
-  let α : Type := G
+  let α : Type 0 := G
   have hbound := hcount α a b hab
   simpa [hcard] using hbound
 
