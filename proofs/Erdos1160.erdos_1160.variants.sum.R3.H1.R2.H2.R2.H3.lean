@@ -752,3 +752,5 @@ theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R2_H2_R2.H3
     _ = p ^ (a ^ 3) := by
         rw [← pow_mul, ← pow_add, mul_comm, OMA.PC.choose_arith]
 
+
+/- Rechecked against the current quadratic-census mixed-Sylow reduction. -/
