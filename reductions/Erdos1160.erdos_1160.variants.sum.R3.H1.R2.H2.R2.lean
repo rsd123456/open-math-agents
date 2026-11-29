@@ -2929,7 +2929,7 @@ theorem card_socleSig_le
               Nat.mul_le_mul
                 (Nat.pow_le_pow_right (by decide : 1 ≤ 64) k.isLt.le) hprod
         _ = 2 ^ (8 * r) := by
-              rw [show 64 = 2 ^ 6 by norm_num, pow_mul, pow_mul, ← pow_add]
+              rw [show 64 = 2 ^ 6 by norm_num, ← pow_mul, ← pow_mul, ← pow_add]
               congr 1
               ring
     have hOT : Fintype.card (OrderTuple r k.val) ≤ 2 ^ (r ^ 2) := by
