@@ -40,6 +40,7 @@ private lemma max_odd_factorization_le {q r : ℕ}
   apply Finset.sup_le
   intro p hp
   have hprime : p.Prime := Nat.prime_of_mem_primeFactors hp
+  have hp2 : 2 ≤ p := hprime.two_le
   have hpne : p ≠ 2 := by
     intro h
     exact ho.not_two_dvd_nat (h ▸ Nat.dvd_of_mem_primeFactors hp)
@@ -98,7 +99,10 @@ private lemma odd_exponent_budget {C μ r : ℕ}
       _ ≤ r^3 + 16*K^3 := Nat.le_add_left _ _
   · have hrsmall : r ≤ 4*K := by omega
     have herr : K*μ*r ≤ 16*K^3 := by
-      have hmul : μ*r ≤ r^2 := Nat.mul_le_mul_right r hμle
+      have hmul : μ*r ≤ r^2 := by
+        calc
+          μ*r ≤ r*r := Nat.mul_le_mul_right r hμle
+          _ = r^2 := by ring
       have hs : r^2 ≤ (4*K)^2 := Nat.pow_le_pow_left hrsmall 2
       calc
         K*μ*r = K*(μ*r) := by ring
