@@ -95,6 +95,10 @@ private theorem large_effective_deficit {C : ℕ}
     (Nat.le_max_left _ _).trans hk
   have hsub : 12*r+27-2*r^2 ≤ k :=
     (Nat.le_max_right _ _).trans ((Nat.le_max_right _ _).trans hk)
+  have hk3 : 3 ≤ k :=
+    (Nat.le_max_left 3 (12*r+27-2*r^2)).trans
+      ((Nat.le_max_right (q.primeFactors.sup q.factorization)
+        (max 3 (12*r+27-2*r^2))).trans hk)
   have hconst : 12*r+27 ≤ 2*r^2+k := by omega
   have hmu : ((2^k*q).primeFactors.sup (2^k*q).factorization) ≤ k := mu_dyadic_cofactor_le hodd hmuq
   have hnpos : 0 < 2^k*q :=
