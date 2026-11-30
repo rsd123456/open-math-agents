@@ -9622,3 +9622,5 @@ automorphism moments needed by the fixed-cofactor comparison. This file
 formalizes the root population estimate and its finite classification. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R1_H1_R1.H1 :=
   Erdos1160.ClassTwoMoments.Nine.selected_leaf
+
+-- CI sync: proof body is the checked coefficient-nine root-population leaf.
