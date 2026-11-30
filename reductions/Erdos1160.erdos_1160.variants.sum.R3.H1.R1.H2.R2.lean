@@ -17,8 +17,11 @@ For odd q, every prime divisor is at least 3.  The elementary comparison
 Consequently the leading exponent 2*mu(q)^2*r is at most 98*r^3/121.
 The remaining linear-in-mu term contributes at most (7/11)(C+1)r^2.
 The cubic gap absorbs this for r >= 4(C+1), and the bounded residual range
-is absorbed by D = 16(C+1)^3.  This proves the odd-order input H2 of
-R3.H1.R1 without a Feit--Thompson or prescribed-Sylow hypothesis.
+is absorbed by D = 16(C+1)^3.  This proves the odd-order input H2 of R3.H1.R1 from the general-order
+corollary, without separately formalizing the repository's Feit--Thompson /
+prime-profile reduction. The published proof of Corollary 1.2 itself uses
+Pyber's prescribed-Sylow estimate; that result is therefore part of this
+external input, not eliminated mathematically.
 
 The Li--Qiao estimate is an external mathematical input; this reduction
 does not introduce it as a Lean axiom.
@@ -63,7 +66,7 @@ private lemma odd_exponent_budget {C μ r : ℕ}
     (hμ : 11*μ ≤ 7*r) :
     r*(2*μ^2 + (C+1)*μ) ≤ r^3 + 16*(C+1)^3 := by
   let K := C+1
-  have hμle : μ ≤ r := by dsimp [K] at *; omega
+  have hμle : μ ≤ r := by omega
   have hsquare : 121*μ^2 ≤ 49*r^2 := by
     have h := Nat.pow_le_pow_left hμ 2
     nlinarith [h]
