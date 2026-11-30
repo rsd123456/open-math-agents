@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 open Erdos1160
 open OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R3
 
-namespace OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R1
+namespace OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R3_H1_R1
 
 /-- The general-order form of Li--Qiao Corollary 1.2 after raising to the
 27th power. The implied constant in O(mu(n)) is represented by C. -/
@@ -85,4 +85,4 @@ theorem main : H1 → H2 → OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R3.H1
     _ ≤ (2^a*q)^(2*(a+mu q)^2 + C*(a+mu q)) :=
       Nat.pow_le_pow_right hnpos hexp
 
-end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R1
+end OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H1_R3_H1_R1
