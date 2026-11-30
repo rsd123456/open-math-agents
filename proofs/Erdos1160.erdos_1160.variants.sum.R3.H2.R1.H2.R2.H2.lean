@@ -10444,3 +10444,6 @@ end
 
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R2.H2 :=
   Erdos1160.Paper85.moment_large_leaf
+
+
+-- Independent CI validation adapter: central-strip nonroot population bound.
