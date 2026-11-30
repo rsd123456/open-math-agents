@@ -11,7 +11,7 @@ namespace OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R3
 constant made explicit. -/
 def H1 : Prop :=
   ∃ C : ℕ, ∀ n : ℕ, 0 < n →
-    g n^27 ≤ n^(2*(mu n)^2+C*mu n)
+    g n^27 ≤ n^(2*((n.primeFactors.sup n.factorization))^2+C*(n.primeFactors.sup n.factorization))
 
 /-- Pointwise Higman lower bound at powers of two. -/
 def H2 : Prop :=
@@ -27,7 +27,7 @@ def H3 : Prop :=
 
 /-- Every prime-factor multiplicity is bounded by its maximum. -/
 lemma factorization_le_mu (n p : ℕ) :
-    n.factorization p ≤ mu n := by
+    n.factorization p ≤ (n.primeFactors.sup n.factorization) := by
   by_cases hp : p ∈ n.primeFactors
   · exact Finset.le_sup (f := n.factorization) hp
   · have hzero : n.factorization p = 0 := by
@@ -40,8 +40,8 @@ lemma factorization_le_mu (n p : ℕ) :
 /-- Since q is odd, the prime 2 is absent from its factorization.
 Once a >= mu(q), no prime exponent of 2^a*q exceeds a. -/
 private lemma mu_dyadic_cofactor_le {a q : ℕ}
-    (hq : Odd q) (hmu : mu q ≤ a) :
-    mu (2^a*q) ≤ a := by
+    (hq : Odd q) (hmu : (q.primeFactors.sup q.factorization) ≤ a) :
+    ((2^a*q).primeFactors.sup (2^a*q).factorization) ≤ a := by
   have hpow : 2^a ≠ 0 := by positivity
   have hq0 : q ≠ 0 := hq.pos.ne'
   have hfac (p : ℕ) : (2^a*q).factorization p =
@@ -82,35 +82,35 @@ private lemma fixed_budget {k r C : ℕ}
 bound prove the desired weighted comparison whenever 4*r >= C+13. -/
 private theorem large_effective_deficit {C : ℕ}
     (count : ∀ n : ℕ, 0 < n →
-      g n^27 ≤ n^(2*(mu n)^2+C*mu n))
+      g n^27 ≤ n^(2*((n.primeFactors.sup n.factorization))^2+C*(n.primeFactors.sup n.factorization)))
     (lower : ∀ m : ℕ, 3 ≤ m →
       2^(2*m^3) ≤ g (2^m)^27 * 2^(12*m^2))
     (r q : ℕ) (hodd : Odd q) (hr : 0 < r) (hq : 0 < q)
     (hqr : q < 2^r) (hcoef : C+13 ≤ 4*r) :
     ∀ᶠ k : ℕ in atTop, 2^(k+r)*g (2^k*q) ≤ g (2^(k+r)) := by
-  let K := max (mu q) (max 3 (12*r+27-2*r^2))
+  let K := max ((q.primeFactors.sup q.factorization)) (max 3 (12*r+27-2*r^2))
   refine Filter.eventually_atTop.mpr ⟨K, ?_⟩
   intro k hk
-  have hmuq : mu q ≤ k :=
+  have hmuq : (q.primeFactors.sup q.factorization) ≤ k :=
     (Nat.le_max_left _ _).trans hk
   have hsub : 12*r+27-2*r^2 ≤ k :=
     (Nat.le_max_right _ _).trans ((Nat.le_max_right _ _).trans hk)
   have hconst : 12*r+27 ≤ 2*r^2+k := by omega
-  have hmu : mu (2^k*q) ≤ k := mu_dyadic_cofactor_le hodd hmuq
+  have hmu : ((2^k*q).primeFactors.sup (2^k*q).factorization) ≤ k := mu_dyadic_cofactor_le hodd hmuq
   have hnpos : 0 < 2^k*q :=
     Nat.mul_pos (Nat.pow_pos (by decide : 0 < 2)) hq
-  have hsq : (mu (2^k*q))^2 ≤ k^2 :=
+  have hsq : (((2^k*q).primeFactors.sup (2^k*q).factorization))^2 ≤ k^2 :=
     Nat.pow_le_pow_left hmu 2
-  have hlin : C*mu (2^k*q) ≤ C*k :=
+  have hlin : C*((2^k*q).primeFactors.sup (2^k*q).factorization) ≤ C*k :=
     Nat.mul_le_mul_left C hmu
   have hexp :
-      2*(mu (2^k*q))^2+C*mu (2^k*q) ≤ 2*k^2+C*k :=
+      2*(((2^k*q).primeFactors.sup (2^k*q).factorization))^2+C*((2^k*q).primeFactors.sup (2^k*q).factorization) ≤ 2*k^2+C*k :=
     Nat.add_le_add (Nat.mul_le_mul_left 2 hsq) hlin
   have hcount := count (2^k*q) hnpos
   have hupper0 : g (2^k*q)^27 ≤ (2^k*q)^(2*k^2+C*k) := by
     calc
       g (2^k*q)^27 ≤
-          (2^k*q)^(2*(mu (2^k*q))^2+C*mu (2^k*q)) := hcount
+          (2^k*q)^(2*(((2^k*q).primeFactors.sup (2^k*q).factorization))^2+C*((2^k*q).primeFactors.sup (2^k*q).factorization)) := hcount
       _ ≤ (2^k*q)^(2*k^2+C*k) :=
         Nat.pow_le_pow_right hnpos hexp
   let m := k+r
