@@ -34,7 +34,7 @@ def mu (q : ℕ) : ℕ := q.primeFactors.sup q.factorization
 
 /-- Cofactor form of Li--Qiao Corollary 1.2, using mu(2^a*q) <= a+mu(q). -/
 def H1 : Prop :=
-  ∃ C : ℕ, ∀ a q : ℕ, Odd q →
+  ∃ C : ℕ, ∀ a q : ℕ, Odd q → 0 < q →
     g (2^a*q)^27 ≤
       (2^a*q)^(2*(a + mu q)^2 + C*(a + mu q))
 
@@ -101,11 +101,15 @@ private lemma exponent_budget {a r C v : ℕ}
   have hgapidentity : d*(m+u)+u^2 = m^2 := by
     rw [← hmdecomp]
     ring
+  have hcostmul : m*(C*u+12*m+27) ≤ 2*d*m^2 := by
+    calc
+      m*(C*u+12*m+27) ≤ m*(2*d*m) := Nat.mul_le_mul_left m hcost3
+      _ = 2*d*m^2 := by ring
   have htotal : m*(C*u+12*m+27)+2*m*u^2 ≤ 2*m^3 := by
     calc
       m*(C*u+12*m+27)+2*m*u^2
           ≤ 2*d*m^2+2*m*u^2 :=
-            Nat.add_le_add_right (Nat.mul_le_mul_left m hcost3) _
+            Nat.add_le_add_right hcostmul _
       _ ≤ 2*m*d*(m+u)+2*m*u^2 :=
             Nat.add_le_add_right hgapprod _
       _ = 2*m*(d*(m+u)+u^2) := by ring
@@ -122,7 +126,7 @@ private lemma exponent_budget {a r C v : ℕ}
 /-- Direct large-deficit estimate from the all-order cofactor bound and
 Higman's lower bound; no mixed-Sylow assembly estimate is needed. -/
 theorem large_deficit_of_general_bound {C : ℕ}
-    (count : ∀ a q : ℕ, Odd q →
+    (count : ∀ a q : ℕ, Odd q → 0 < q →
       g (2^a*q)^27 ≤
         (2^a*q)^(2*(a + mu q)^2 + C*(a + mu q)))
     (lower : ∀ m : ℕ, 3 ≤ m →
@@ -152,9 +156,9 @@ theorem large_deficit_of_general_bound {C : ℕ}
   have hm : 3 ≤ m := by dsimp [m]; omega
   have hbudget := exponent_budget (a := a) (r := r) (C := C) (v := mu q)
     hmu (by dsimp [R] at hR ⊢; omega)
-  have hcount := count a q hodd
+  have hcount := count a q hodd hqpos
   have hnle : 2^a*q ≤ 2^m := by
-    rw [← hsum]
+    dsimp [m]
     exact le_of_lt hnlt
   have hupper :
       g (2^a*q)^27 ≤ 2^(m*(2*u^2+C*u)) := by
