@@ -10449,3 +10449,5 @@ end
 automorphism moment estimate for groups of order a power of two. -/
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R1_H1_R1.H2 :=
   Erdos1160.Paper85.moment_large_leaf
+
+-- CI sync: proof body is the checked coefficient-nine wide-population leaf.
