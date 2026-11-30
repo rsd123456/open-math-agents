@@ -564,3 +564,5 @@ end Erdos1160.Growth
 
 theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R1.H2 := by
   exact Erdos1160.Growth.adjacent_growth_lower
+
+-- CI sync: retargeted copy of the already checked Higman lower-bound proof.
