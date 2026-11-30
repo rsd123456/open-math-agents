@@ -10447,3 +10447,4 @@ theorem OMA.solution : OMA.R_Erdos1160_erdos_1160_variants_sum_R3_H2_R1_H2_R2.H2
 
 
 -- Independent CI validation adapter: central-strip nonroot population bound.
+-- Reopened 2026-11-30 for standalone Lean kernel and allowed-axiom verification.
