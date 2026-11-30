@@ -26,7 +26,7 @@ def H3 : Prop :=
 
 /-- For odd q below 2^r, the largest exponent in its prime factorization
 satisfies 11*mu(q) <= 7*r. -/
-private lemma max_odd_factorization_le {q r : ℕ}
+lemma max_odd_factorization_le {q r : ℕ}
     (hq : 0 < q) (ho : Odd q) (hqr : q < 2^r) :
     11*mu q ≤ 7*r := by
   apply Finset.sup_le
