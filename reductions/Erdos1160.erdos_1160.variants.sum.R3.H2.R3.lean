@@ -88,18 +88,19 @@ private theorem large_effective_deficit {C : ℕ}
     (r q : ℕ) (hodd : Odd q) (hr : 0 < r) (hq : 0 < q)
     (hqr : q < 2^r) (hcoef : C+13 ≤ 4*r) :
     ∀ᶠ k : ℕ in atTop, 2^(k+r)*g (2^k*q) ≤ g (2^(k+r)) := by
-  let K := max ((q.primeFactors.sup q.factorization)) (max 3 (12*r+27-2*r^2))
+  let K := max (q.primeFactors.sup q.factorization) (max 3 (12*r+27))
   refine Filter.eventually_atTop.mpr ⟨K, ?_⟩
   intro k hk
   have hmuq : (q.primeFactors.sup q.factorization) ≤ k :=
     (Nat.le_max_left _ _).trans hk
-  have hsub : 12*r+27-2*r^2 ≤ k :=
-    (Nat.le_max_right _ _).trans ((Nat.le_max_right _ _).trans hk)
+  have hR : max 3 (12*r+27) ≤ k :=
+    (Nat.le_max_right _ _).trans hk
   have hk3 : 3 ≤ k :=
-    (Nat.le_max_left 3 (12*r+27-2*r^2)).trans
-      ((Nat.le_max_right (q.primeFactors.sup q.factorization)
-        (max 3 (12*r+27-2*r^2))).trans hk)
-  have hconst : 12*r+27 ≤ 2*r^2+k := by omega
+    (Nat.le_max_left 3 (12*r+27)).trans hR
+  have hkconst : 12*r+27 ≤ k :=
+    (Nat.le_max_right 3 (12*r+27)).trans hR
+  have hconst : 12*r+27 ≤ 2*r^2+k :=
+    hkconst.trans (Nat.le_add_left k (2*r^2))
   have hmu : ((2^k*q).primeFactors.sup (2^k*q).factorization) ≤ k := mu_dyadic_cofactor_le hodd hmuq
   have hnpos : 0 < 2^k*q :=
     Nat.mul_pos (Nat.pow_pos (by decide : 0 < 2)) hq
